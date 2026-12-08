@@ -157,19 +157,20 @@ sphere.add(gridGroup);
 		overflow: hidden;
 	}
 
-	.hacker-title {
+    .hacker-title {
 		color: #00ff41;
 		font-family: 'Courier New', Courier, monospace;
-		font-size: clamp(1.8rem, 4vw, 3rem);
+		font-size: clamp(2.8rem, 6vw, 4.8rem);
+		font-weight: bold;
 		text-transform: uppercase;
-		letter-spacing: 5px;
-		margin: 0 0 2.5rem 0;
+		letter-spacing: 8px;
+		margin: 0 0 3rem 0;
 		text-align: center;
 		text-shadow:
-			0 0 6px #00ff41,
-			0 0 18px rgba(0, 255, 65, 0.5);
+			0 0 8px #00ff41,
+			0 0 24px rgba(0, 255, 65, 0.55);
 	}
-
+    
 	.hub {
 		position: relative;
 		width: 420px;
