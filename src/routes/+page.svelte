@@ -2,6 +2,10 @@
     import * as THREE from 'three';
     import { onMount } from 'svelte';
     import { asset } from '$app/paths';
+	import { fly } from 'svelte/transition';
+	import { backOut } from 'svelte/easing';
+
+	let isMenuOpen = $state(false);
 
     let title = $state('World Threats');
     let little_planet;
@@ -83,7 +87,6 @@ const lineMat = new THREE.LineBasicMaterial({
 const R = 1.01;
 const segments = 64;
 
-// 1. Traits horizontaux (parallèles / latitudes)
 for (const lat of [-60, -30, 0, 30, 60]) {
 	const phi = (lat * Math.PI) / 180;
 	const y = R * Math.sin(phi);
@@ -96,7 +99,6 @@ for (const lat of [-60, -30, 0, 30, 60]) {
 	gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
 }
 
-// 2. Traits verticaux (méridiens / longitudes)
 for (let lon = 0; lon < 180; lon += 30) {
 	const theta = (lon * Math.PI) / 180;
 	const pts = [];
@@ -140,62 +142,49 @@ sphere.add(gridGroup);
 	<h1 class="hacker-title">{title}</h1>
 
 	<div class="hub">
-		<button class="planet-trigger" aria-label="Toggle Menu">
+		<button class="planet-trigger" onclick = {() => isMenuOpen = !isMenuOpen} aria-label="Toggle Menu" aria-expanded={isMenuOpen}>
 			<canvas bind:this={little_planet} class="scene-3d"></canvas>
 		</button>
+		
+		{#if isMenuOpen}
+		<a
+			href="/globe"
+			class="cyber-btn top-left"
+			transition:fly={{ x: 90, y: 70, duration: 350, easing: backOut }}
+		>
+			[ 3D GLOBE ]
+		</a>
+
+		<a
+			href="/map"
+			class="cyber-btn top-right"
+			transition:fly={{ x: -90, y: 70, duration: 350, delay: 50, easing: backOut }}
+		>
+			[ 2D MAP ]
+		</a>
+
+		<a
+			href="/analytics"
+			class="cyber-btn bottom-left"
+			transition:fly={{ x: 90, y: -70, duration: 350, delay: 100, easing: backOut }}
+		>
+			[ ANALYTICS ]
+		</a>
+
+		<a
+			href="/about"
+			class="cyber-btn bottom-right"
+			transition:fly={{ x: -90, y: -70, duration: 350, delay: 150, easing: backOut }}
+		>
+			[ ABOUT ]
+		</a>
+		{/if}
 	</div>
+	<p class="hint" class:hidden={isMenuOpen}>
+	[ CLICK PLANET ]
+	</p>
 </main>
 
 <style>
-	.viewport {
-		min-height: 100vh;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		background-color: #050505;
-		overflow: hidden;
-	}
-
-    .hacker-title {
-		color: #00ff41;
-		font-family: 'Courier New', Courier, monospace;
-		font-size: clamp(2.8rem, 6vw, 4.8rem);
-		font-weight: bold;
-		text-transform: uppercase;
-		letter-spacing: 8px;
-		margin: 0 0 3rem 0;
-		text-align: center;
-		text-shadow:
-			0 0 8px #00ff41,
-			0 0 24px rgba(0, 255, 65, 0.55);
-	}
-    
-	.hub {
-		position: relative;
-		width: 420px;
-		height: 300px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-    .planet-trigger {
-		background: transparent;
-		border: none;
-		padding: 0;
-		cursor: pointer;
-		transition: transform 0.25s ease, filter 0.25s ease;
-	}
-
-	.planet-trigger:hover {
-		transform: scale(1.06);
-		filter: drop-shadow(0 0 18px rgba(0, 255, 65, 0.45));
-	}
-
-	.scene-3d {
-		width: 400px;
-		height: 400px;
-		display: block;
-	}
+	
 </style>
