@@ -22,3 +22,125 @@ h1 {
   height: 90px;
   display: block;
 }
+
+.viewport {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		background-color: #050505;
+		overflow: hidden;
+	}
+
+    .hacker-title {
+		color: #00ff41;
+		font-family: 'Courier New', Courier, monospace;
+		font-size: clamp(2.8rem, 6vw, 4.8rem);
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 8px;
+		margin: 0 0 3rem 0;
+		text-align: center;
+		text-shadow:
+			0 0 8px #00ff41,
+			0 0 24px rgba(0, 255, 65, 0.55);
+	}
+    
+.hub {
+		position: relative;
+		width: 720px;
+		height: 440px;
+		max-width: 95vw;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+    .planet-trigger {
+		background: transparent;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		transition: transform 0.25s ease, filter 0.25s ease;
+	}
+
+	.planet-trigger:hover {
+		transform: scale(1.06);
+		filter: drop-shadow(0 0 18px rgba(0, 255, 65, 0.45));
+	}
+
+	.scene-3d {
+		width: 400px;
+		height: 400px;
+		display: block;
+	}
+
+.cyber-btn {
+		position: absolute;
+		padding: 0.85rem 1.4rem;
+		background: rgba(5, 15, 8, 0.85);
+		border: 1px solid #00ff41;
+		border-radius: 12px;
+		color: #00ff41;
+		font-family: 'Courier New', Courier, monospace;
+		font-size: 0.95rem;
+		font-weight: bold;
+		letter-spacing: 2px;
+		text-decoration: none;
+		box-shadow: 0 0 12px rgba(0, 255, 65, 0.25);
+		transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+	}
+
+	.cyber-btn:hover {
+		background: #00ff41;
+		color: #050505;
+		box-shadow: 0 0 22px #00ff41;
+		transform: scale(1.05);
+	}
+
+	.top-left {
+		top: 0;
+		left: 0;
+	}
+
+	.top-right {
+		top: 0;
+		right: 0;
+	}
+
+	.bottom-left {
+		bottom: 0;
+		left: 0;
+	}
+
+	.bottom-right {
+		bottom: 0;
+		right: 0;
+	}
+
+.hint {
+		margin-top: 1.5rem;
+		color: rgba(0, 255, 65, 0.65);
+		font-family: 'Courier New', Courier, monospace;
+		font-size: 0.9rem;
+		letter-spacing: 3px;
+		text-align: center;
+		transition: opacity 0.25s ease;
+		animation: pulse 2s infinite;
+	}
+
+	.hint.hidden {
+		opacity: 0;
+		animation: none;
+		pointer-events: none;
+	}
+
+	@keyframes pulse {
+		0%, 100% {
+			opacity: 0.35;
+		}
+		50% {
+			opacity: 1;
+		}
+	}
