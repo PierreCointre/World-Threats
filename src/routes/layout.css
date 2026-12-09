@@ -33,7 +33,7 @@ h1 {
 		overflow: hidden;
 	}
 
-    .hacker-title {
+.hacker-title {
 		color: #00ff41;
 		font-family: 'Courier New', Courier, monospace;
 		font-size: clamp(2.8rem, 6vw, 4.8rem);
@@ -57,18 +57,43 @@ h1 {
 		justify-content: center;
 	}
 
-    .planet-trigger {
-		background: transparent;
-		border: none;
-		padding: 0;
-		cursor: pointer;
-		transition: transform 0.25s ease, filter 0.25s ease;
-	}
+  .planet-trigger {
+	position: fixed;
+	z-index: 50;
+	background: transparent;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	transform-origin: top left;
+	transition:
+		top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.25s ease;
+}
 
 	.planet-trigger:hover {
-		transform: scale(1.06);
-		filter: drop-shadow(0 0 18px rgba(0, 255, 65, 0.45));
-	}
+	filter: drop-shadow(0 0 18px rgba(0, 255, 65, 0.55));
+}
+.pos-center {
+	top: 52%;
+	left: 50%;
+	transform: translate(-50%, -50%) scale(1);
+}
+
+.pos-center:hover {
+	transform: translate(-50%, -50%) scale(1.06);
+}
+
+.pos-top-left {
+	top: 1.5rem;
+	left: 1.5rem;
+	transform: translate(0, 0) scale(0.22);
+}
+
+.pos-top-left:hover {
+	transform: translate(0, 0) scale(0.25);
+}
 
 	.scene-3d {
 		width: 400px;
