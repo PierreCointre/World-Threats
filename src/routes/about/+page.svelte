@@ -6,13 +6,13 @@
 <script>
   // Vos 4 blocs de texte
   const blocs = [
-    { id: 'Carte1', titre: '[ MISSION & ARCHITECTURE ]', texte: 'This project started as a fun, hands-on way to learn Svelte. To make it meaningful, I set out to make the geopolitical and historical evolution of cyberattacks from 2000 to the present day interactive and tangible. Under the hood, it pairs a SvelteKit and WebGL (Three.js / Deck.gl) frontend with an automated Python ETL pipeline running nightly via GitHub Actions to fetch and clean the latest incident data.' },
-    { id: 'Carte2', titre: '[ OPERATOR ]', texte: 'I\'m Pierre Cointre, a 4th-year Computer Science student at Polytech Tours during the creation of this project. Passionate about computing from an early age, you can learn more about my work and background via the links below.', liens: [
+    { id: 'grand', titre: '[ MISSION & ARCHITECTURE ]', texte: 'This project started as a fun, hands-on way to learn Svelte. To make it meaningful, I set out to make the geopolitical and historical evolution of cyberattacks from 2000 to the present day interactive and tangible. Under the hood, it pairs a SvelteKit and WebGL (Three.js / Deck.gl) frontend with an automated Python ETL pipeline running nightly via GitHub Actions to fetch and clean the latest incident data.' },
+    { id: 'haut', titre: '[ OPERATOR ]', texte: 'I\'m Pierre Cointre, a 4th-year Computer Science student at Polytech Tours during the creation of this project. Passionate about computing from an early age, you can learn more about my work and background via the links below.', liens: [
 				{ label: '[ GITHUB ]', url: 'https://github.com/PierreCointre' },
 				{ label: '[ LINKEDIN ]', url: 'https://www.linkedin.com/in/pierre-cointre' }
 			]},
-    { id: 'Carte3', titre: '[ DATA & OPEN SOURCE ]', texte: 'Data and open source information goes here.' },
-    { id: 'Carte4', titre: '[ LEGAL & DISCLAIMER ]', texte: 'Built strictly for educational and analytical visualization using public OSINT datasets. No offensive intent, no cookies, and zero user tracking.' }
+    { id: 'bas1', titre: '[ DATA & OPEN SOURCE ]', texte: 'Data and open source information goes here.' },
+    { id: 'bas2', titre: '[ LEGAL & DISCLAIMER ]', texte: 'Built strictly for educational and analytical visualization using public OSINT datasets. No offensive intent, no cookies, and zero user tracking.' }
   ];
 </script>
 
@@ -68,11 +68,19 @@
 		box-shadow: 0 0 18px rgba(0, 255, 65, 0.12);
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
+		justify-content: flex-start;
 		transition:
 			border-color 0.25s ease,
 			box-shadow 0.25s ease,
 			transform 0.25s ease;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+		margin-top: auto;
+		padding-top: 1.25rem;
 	}
 
 	.card:hover {
